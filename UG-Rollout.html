@@ -328,7 +328,7 @@
     <div class="rollout-card">
       <div class="rollout-label">Rollout</div>
       <div id="rolloutValue">1.05</div>
-      <div class="rollout-sub" id="clubMeta">PG • SV Factor 0.88</div>
+      <div class="rollout-sub" id="clubMeta">PG   SV Factor 0.88</div>
     </div>
 
     <div class="compass-card">
@@ -345,7 +345,7 @@
           </svg>
         </div>
       </div>
-      <div class="compass-meta" id="arrowMeta">Dir: 245° • From: 2.17</div>
+      <div class="compass-meta" id="arrowMeta">Dir: 245&deg; &bull; From: 2.17</div>
     </div>
   </div>
 
@@ -376,7 +376,7 @@
     <div class="input-row" id="row-1">
       <div class="slot-info">
         <span class="slot-title">2. Wind Speed</span>
-        <span class="slot-hint">0.0 – 9.9 (e.g. 3.5)</span>
+        <span class="slot-hint">0.0 &ndash; 9.9 (e.g. 3.5)</span>
       </div>
       <input type="number" id="speedInput" step="0.1" min="0" max="99" value="3.5" oninput="manualUpdate(1)">
     </div>
@@ -385,7 +385,7 @@
     <div class="input-row" id="row-2">
       <div class="slot-info">
         <span class="slot-title">3. Angle</span>
-        <span class="slot-hint">0 – 90 degrees</span>
+        <span class="slot-hint">0 &ndash; 90 degrees</span>
       </div>
       <input type="number" id="angleInput" step="1" min="0" max="90" value="25" oninput="manualUpdate(2)">
     </div>
@@ -394,7 +394,7 @@
     <div class="input-row" id="row-3">
       <div class="slot-info">
         <span class="slot-title">4. Quadrant</span>
-        <span class="slot-hint">1–4 clockwise from 12</span>
+        <span class="slot-hint">1&ndash;4 clockwise from 12</span>
       </div>
       <div class="quad-pills" id="quadPills">
         <button type="button" class="quad-pill" data-q="1" onclick="setQuadrant(1)">1</button>
@@ -478,7 +478,7 @@
   function calculate() {
     const clubCode = document.getElementById("clubInput").value;
     const clubObj = CLUBS[clubCode] || CLUBS.PG;
-    document.getElementById("clubMeta").textContent = `${clubCode} • SV Factor ${clubObj.sv.toFixed(2)}`;
+    document.getElementById("clubMeta").innerHTML = `${clubCode} &bull; SV Factor ${clubObj.sv.toFixed(2)}`;
 
     let rawSpeed = parseFloat(document.getElementById("speedInput").value);
     let rawAngle = parseFloat(document.getElementById("angleInput").value);
@@ -525,7 +525,7 @@
     // Update UI
     document.getElementById("rolloutValue").textContent = rollout.toFixed(2);
     document.getElementById("windArrowWrapper").style.transform = `rotate(${j6}deg)`;
-    document.getElementById("arrowMeta").textContent = `Dir: ${Math.round(j6)}° • From: ${fromVal.toFixed(2)}`;
+    document.getElementById("arrowMeta").innerHTML = `Dir: ${Math.round(j6)}&deg; &bull; From: ${fromVal.toFixed(2)}`;
   }
 
   // Convert spoken words for digits into numbers if browser returns words
@@ -667,7 +667,7 @@ function initSpeech() {
   rec.lang = "en-US";
 
   rec.onaudiostart = () => {
-    document.getElementById("transcriptText").textContent = "Mic active — speak now...";
+   document.getElementById("transcriptText").innerHTML = "Mic active &mdash; speak now...";
   };
 
   rec.onresult = (event) => {
@@ -740,4 +740,5 @@ function initSpeech() {
 </script>
 </body>
 </html>
+
 
