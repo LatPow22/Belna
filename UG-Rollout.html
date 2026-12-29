@@ -653,39 +653,63 @@
     calculate();
   }
 
-  // Initialize Speech Recognition
-  function initSpeech() {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      document.getElementById("transcriptText").textContent = "Speech API not supported in this browser. Use Chrome or Samsung Internet.";
-      return null;
+// Initialize Speech Recognition (Android Chrome Optimized)
+function initSpeech() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    document.getElementById("transcriptText").textContent = "Speech API not supported in this browser.";
+    return null;
+  }
+
+  const rec = new SpeechRecognition();
+  rec.continuous = false; // Single-utterance mode prevents Android Chrome silent hangs
+  rec.interimResults = true; // Shows live words while speaking on Android
+  rec.lang = "en-US";
+
+  rec.onaudiostart = () => {
+    document.getElementById("transcriptText").textContent = "Mic active — speak now...";
+  };
+
+  rec.onresult = (event) => {
+    let interimTranscript = "";
+    let finalTranscript = "";
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const piece = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        finalTranscript += piece;
+      } else {
+        interimTranscript += piece;
+      }
     }
 
-    const rec = new SpeechRecognition();
-    rec.continuous = true;
-    rec.interimResults = false;
-    rec.lang = "en-US";
+    if (interimTranscript) {
+      document.getElementById("transcriptText").textContent = `Hearing: "${interimTranscript}..."`;
+    }
 
-    rec.onresult = (event) => {
-      const lastIdx = event.results.length - 1;
-      const transcript = event.results[lastIdx][0].transcript;
-      processVoiceCommand(transcript);
-    };
+    if (finalTranscript) {
+      processVoiceCommand(finalTranscript);
+    }
+  };
 
-    rec.onerror = (event) => {
-      if (event.error !== "no-speech") {
-        document.getElementById("transcriptText").textContent = `Mic status: ${event.error}`;
-      }
-    };
+  rec.onerror = (event) => {
+    if (event.error !== "no-speech" && event.error !== "aborted") {
+      document.getElementById("transcriptText").textContent = `Mic status: ${event.error}`;
+    }
+  };
 
-    rec.onend = () => {
-      if (isListening) {
-        try { rec.start(); } catch (e) {}
-      }
-    };
+  rec.onend = () => {
+    if (isListening) {
+      setTimeout(() => {
+        if (isListening) {
+          try { rec.start(); } catch (e) {}
+        }
+      }, 250);
+    }
+  };
 
-    return rec;
-  }
+  return rec;
+}
 
   function toggleListening() {
     if (!recognition) {
