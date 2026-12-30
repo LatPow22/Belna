@@ -397,18 +397,60 @@
     line-height: 1.4;
     padding: 4px 2px;
   }
+
+  /* Mini HUD Mode */
+  body.mini-mode {
+    padding: 6px;
+    gap: 6px;
+    min-height: auto;
+  }
+
+  body.mini-mode .controls {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  body.mini-mode .controls button {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  body.mini-mode .mode-toggle,
+  body.mini-mode .transcript-box,
+  body.mini-mode .inputs-list,
+  body.mini-mode .help-footer {
+    display: none !important;
+  }
+
+  body.mini-mode .hero-grid {
+    gap: 6px;
+  }
+
+  body.mini-mode .rollout-card {
+    padding: 8px;
+  }
+
+  body.mini-mode #outputValue {
+    font-size: 38px;
+  }
+
+  body.mini-mode .compass-ring {
+    width: 66px;
+    height: 66px;
+  }
+
 </style>
 </head>
 <body>
 
   <!-- Voice Controls -->
-  <div class="controls">
+  <div class="controls" style="grid-template-columns: 1.6fr 1fr 1fr;">
     <button id="micBtn" onclick="toggleListening()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
       </svg>
       <span id="micLabel">Start Listening</span>
     </button>
+    <button id="miniBtn" style="background-color: #475569; color: var(--text);" onclick="toggleMiniMode()">Mini</button>
     <button id="clearBtn" onclick="resetAll()">Clear</button>
   </div>
 
@@ -594,6 +636,13 @@
   let currentRulerSlot = 0; // Ruler mode slot: 0..2
   let recognition = null;
   let isListening = false;
+  let isMiniMode = false;
+
+  function toggleMiniMode(forceState) {
+    isMiniMode = typeof forceState === "boolean" ? forceState : !isMiniMode;
+    document.body.classList.toggle("mini-mode", isMiniMode);
+    document.getElementById("miniBtn").textContent = isMiniMode ? "Expand" : "Mini";
+  }
 
   function setMode(mode) {
     appMode = mode;
@@ -863,6 +912,16 @@
     // 1. Reset / Clear commands
     if (/\b(clear|reset|start over|cancel)\b/i.test(text)) {
       resetAll();
+      return;
+    }
+
+    // Mini HUD Voice Commands
+    if (/\b(mini|minimize|compact|collapse)\b/i.test(text) && text.split(/\s+/).length <= 3) {
+      toggleMiniMode(true);
+      return;
+    }
+    if (/\b(expand|full|maximize|open)\b/i.test(text) && text.split(/\s+/).length <= 3) {
+      toggleMiniMode(false);
       return;
     }
 
