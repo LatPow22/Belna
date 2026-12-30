@@ -36,22 +36,22 @@
     color: var(--text);
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     min-height: 100vh;
   }
 
   /* Top Control Bar */
   .controls {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 8px;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 6px;
   }
 
   button {
     border: none;
     border-radius: 10px;
-    padding: 12px 10px;
-    font-size: 15px;
+    padding: 11px 8px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.08s ease, background-color 0.15s ease;
@@ -67,13 +67,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   #micBtn.listening {
     background-color: var(--green);
     color: #052e16;
     box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+  }
+
+  #pipBtn {
+    background-color: #475569;
+    color: var(--text);
+  }
+
+  #pipBtn.active {
+    background-color: var(--yellow);
+    color: #0f172a;
   }
 
   #clearBtn {
@@ -126,10 +136,10 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 13px;
+    padding: 6px 10px;
+    font-size: 12px;
     color: var(--muted);
-    min-height: 34px;
+    min-height: 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -148,14 +158,14 @@
   .hero-grid {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
-    gap: 10px;
+    gap: 8px;
   }
 
   .rollout-card {
     background-color: var(--yellow);
     color: var(--yellow-text);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 10px 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -185,16 +195,16 @@
   }
 
   .ticks-badge {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
     opacity: 0.9;
     margin-bottom: 3px;
   }
 
   .rollout-sub {
-    font-size: 11px;
-    font-weight: 700;
-    opacity: 0.8;
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 0.85;
   }
 
   /* Wind Compass Card */
@@ -211,8 +221,8 @@
   }
 
   .compass-ring {
-    width: 84px;
-    height: 84px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     border: 2px solid #475569;
     position: relative;
@@ -234,8 +244,8 @@
   .mark-9 { left: 5px; }
 
   #windArrowWrapper {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -250,8 +260,8 @@
   }
 
   #windArrowFallback {
-    width: 36px;
-    height: 54px;
+    width: 34px;
+    height: 52px;
     display: none;
   }
 
@@ -266,14 +276,14 @@
   .ruler-hero-grid {
     display: none;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 8px;
   }
 
   .ruler-out-card {
     background-color: var(--purple);
     color: #0f172a;
     border-radius: 12px;
-    padding: 12px 10px;
+    padding: 10px 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -282,7 +292,7 @@
   }
 
   .ruler-out-val {
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 900;
     line-height: 1.05;
     margin: 2px 0;
@@ -302,14 +312,14 @@
   .inputs-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
   .input-row {
     background-color: var(--card);
     border: 1.5px solid var(--border);
     border-radius: 10px;
-    padding: 8px 12px;
+    padding: 7px 12px;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -326,22 +336,12 @@
     background-color: var(--card-active);
   }
 
-  .slot-info {
-    display: flex;
-    flex-direction: column;
-  }
-
   .slot-title {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-  }
-
-  .slot-hint {
-    font-size: 11px;
-    color: #64748b;
   }
 
   select, input[type="number"] {
@@ -349,17 +349,17 @@
     color: var(--text);
     border: 1px solid #475569;
     border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 18px;
+    padding: 7px 10px;
+    font-size: 17px;
     font-weight: 700;
     text-align: right;
-    width: 135px;
+    width: 130px;
   }
 
   select {
     text-align: left;
-    width: 155px;
-    font-size: 16px;
+    width: 150px;
+    font-size: 15px;
   }
 
   select:focus, input:focus {
@@ -367,90 +367,75 @@
     border-color: var(--accent);
   }
 
-  .quad-pills {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    width: 155px;
+  /* Interactive Circular Quadrant Selector */
+  .quad-circle-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
 
-  .quad-pill {
-    background: #0f172a;
-    color: var(--muted);
-    border: 1px solid #475569;
-    border-radius: 6px;
-    padding: 8px 0;
-    font-size: 15px;
-    font-weight: 700;
-    text-align: center;
+  .quad-svg {
+    width: 58px;
+    height: 58px;
+    cursor: pointer;
+    overflow: visible;
   }
 
-  .quad-pill.active {
-    background: var(--accent);
-    color: #0f172a;
-    border-color: var(--accent);
+  .quad-wedge {
+    fill: #0f172a;
+    stroke: #475569;
+    stroke-width: 1.5;
+    transition: fill 0.15s ease;
+  }
+
+  .quad-wedge.active {
+    fill: var(--accent);
+    stroke: #f8fafc;
+    stroke-width: 1.5;
+  }
+
+  .quad-num {
+    font-size: 11px;
+    font-weight: 800;
+    fill: var(--muted);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .quad-num.active {
+    fill: #0f172a;
   }
 
   .help-footer {
     font-size: 11px;
     color: var(--muted);
     line-height: 1.4;
-    padding: 4px 2px;
+    padding: 2px;
   }
 
-  /* Mini HUD Mode */
-  body.mini-mode {
-    padding: 6px;
-    gap: 6px;
-    min-height: auto;
+  /* Hidden PiP Canvas & Video Elements */
+  #pipCanvas, #pipVideo {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    bottom: 0;
+    right: 0;
   }
-
-  body.mini-mode .controls {
-    grid-template-columns: 1.5fr 1fr 1fr;
-  }
-
-  body.mini-mode .controls button {
-    padding: 8px 6px;
-    font-size: 13px;
-  }
-
-  body.mini-mode .mode-toggle,
-  body.mini-mode .transcript-box,
-  body.mini-mode .inputs-list,
-  body.mini-mode .help-footer {
-    display: none !important;
-  }
-
-  body.mini-mode .hero-grid {
-    gap: 6px;
-  }
-
-  body.mini-mode .rollout-card {
-    padding: 8px;
-  }
-
-  body.mini-mode #outputValue {
-    font-size: 38px;
-  }
-
-  body.mini-mode .compass-ring {
-    width: 66px;
-    height: 66px;
-  }
-
 </style>
 </head>
 <body>
 
-  <!-- Voice Controls -->
-  <div class="controls" style="grid-template-columns: 1.6fr 1fr 1fr;">
+  <!-- Voice & PiP Controls -->
+  <div class="controls">
     <button id="micBtn" onclick="toggleListening()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
       </svg>
-      <span id="micLabel">Start Listening</span>
+      <span id="micLabel">Start</span>
     </button>
-    <button id="miniBtn" style="background-color: #475569; color: var(--text);" onclick="toggleMiniMode()">Mini</button>
+    <button id="pipBtn" onclick="togglePiP()">PiP</button>
     <button id="clearBtn" onclick="resetAll()">Clear</button>
   </div>
 
@@ -463,7 +448,7 @@
 
   <!-- Live Transcript -->
   <div class="transcript-box">
-    <span id="transcriptText">Tap "Start Listening" and speak inputs...</span>
+    <span id="transcriptText">Tap "Start" and speak inputs...</span>
   </div>
 
   <!-- Hero Output Card + Rotating Wind Arrow (Rollout & Target SV Modes) -->
@@ -472,7 +457,7 @@
       <div class="rollout-label" id="outputLabel">Rollout</div>
       <div id="outputValue">1.05</div>
       <div class="ticks-badge" id="ticksBadge">(14.5 ticks)</div>
-      <div class="rollout-sub" id="clubMeta">PG &bull; SV Factor 0.88</div>
+      <div class="rollout-sub" id="clubMeta">PG &bull; SV=0.88</div>
     </div>
 
     <div class="compass-card">
@@ -510,10 +495,7 @@
   <div class="inputs-list" id="standardInputs">
     <!-- Slot 1: Club -->
     <div class="input-row next-slot" id="row-0">
-      <div class="slot-info">
-        <span class="slot-title">1. Club</span>
-        <span class="slot-hint">Code or Name (e.g. Pegasus)</span>
-      </div>
+      <span class="slot-title">1. Club</span>
       <select id="clubInput" onchange="manualUpdate(0)">
         <option value="BF">BF - Bigfoot</option>
         <option value="F">F - Fusion</option>
@@ -531,88 +513,79 @@
 
     <!-- Slot 2: Wind Speed -->
     <div class="input-row" id="row-1">
-      <div class="slot-info">
-        <span class="slot-title">2. Wind Speed</span>
-        <span class="slot-hint">0.0 &ndash; 9.9 (e.g. 3.5)</span>
-      </div>
+      <span class="slot-title">2. Wind Speed</span>
       <input type="number" id="speedInput" step="0.1" min="0" max="99" value="3.5" oninput="manualUpdate(1)">
     </div>
 
     <!-- Slot 3: Angle -->
     <div class="input-row" id="row-2">
-      <div class="slot-info">
-        <span class="slot-title">3. Angle</span>
-        <span class="slot-hint">0 &ndash; 90 degrees</span>
-      </div>
+      <span class="slot-title">3. Angle</span>
       <input type="number" id="angleInput" step="1" min="0" max="90" value="25" oninput="manualUpdate(2)">
     </div>
 
-    <!-- Slot 4: Quadrant -->
+    <!-- Slot 4: Quadrant Circle -->
     <div class="input-row" id="row-3">
-      <div class="slot-info">
-        <span class="slot-title">4. Quadrant</span>
-        <span class="slot-hint">1&ndash;4 clockwise from 12</span>
-      </div>
-      <div class="quad-pills" id="quadPills">
-        <button type="button" class="quad-pill" data-q="1" onclick="setQuadrant(1)">1</button>
-        <button type="button" class="quad-pill" data-q="2" onclick="setQuadrant(2)">2</button>
-        <button type="button" class="quad-pill active" data-q="3" onclick="setQuadrant(3)">3</button>
-        <button type="button" class="quad-pill" data-q="4" onclick="setQuadrant(4)">4</button>
+      <span class="slot-title">4. Quadrant</span>
+      <div class="quad-circle-wrap">
+        <svg class="quad-svg" viewBox="0 0 100 100" aria-label="Quadrant Selector">
+          <!-- Q1: Top-Right (12 to 3 o'clock) -->
+          <path id="q-wedge-1" class="quad-wedge" d="M 50 50 L 50 4 A 46 46 0 0 1 96 50 Z" onclick="setQuadrant(1)"/>
+          <!-- Q2: Bottom-Right (3 to 6 o'clock) -->
+          <path id="q-wedge-2" class="quad-wedge" d="M 50 50 L 96 50 A 46 46 0 0 1 50 96 Z" onclick="setQuadrant(2)"/>
+          <!-- Q3: Bottom-Left (6 to 9 o'clock) -->
+          <path id="q-wedge-3" class="quad-wedge active" d="M 50 50 L 50 96 A 46 46 0 0 1 4 50 Z" onclick="setQuadrant(3)"/>
+          <!-- Q4: Top-Left (9 to 12 o'clock) -->
+          <path id="q-wedge-4" class="quad-wedge" d="M 50 50 L 4 50 A 46 46 0 0 1 50 4 Z" onclick="setQuadrant(4)"/>
+
+          <text id="q-num-1" class="quad-num" x="68" y="36" text-anchor="middle" dominant-baseline="central">1</text>
+          <text id="q-num-2" class="quad-num" x="68" y="68" text-anchor="middle" dominant-baseline="central">2</text>
+          <text id="q-num-3" class="quad-num active" x="32" y="68" text-anchor="middle" dominant-baseline="central">3</text>
+          <text id="q-num-4" class="quad-num" x="32" y="36" text-anchor="middle" dominant-baseline="central">4</text>
+        </svg>
       </div>
     </div>
 
     <!-- Slot 5A: Visible Shot View (Rollout Mode) -->
     <div class="input-row" id="row-4-sv">
-      <div class="slot-info">
-        <span class="slot-title">5. Visible SV</span>
-        <span class="slot-hint">e.g. 1.65 (or 165)</span>
-      </div>
+      <span class="slot-title">5. Visible SV</span>
       <input type="number" id="svInput" step="0.01" min="0" max="999" value="1.00" oninput="manualUpdate(4)">
     </div>
 
     <!-- Slot 5B: Pin2Ball (Target SV Mode) -->
     <div class="input-row" id="row-4-p2b" style="display: none;">
-      <div class="slot-info">
-        <span class="slot-title">5. Pin2Ball</span>
-        <span class="slot-hint">e.g. 5.28 (or 528)</span>
-      </div>
+      <span class="slot-title">5. Pin2Ball</span>
       <input type="number" id="p2bInput" step="0.01" min="0" max="9999" value="5.28" oninput="manualUpdate(4)">
     </div>
   </div>
 
   <!-- Ruler Mode 3 Input Slots -->
   <div class="inputs-list" id="rulerInputs" style="display: none;">
-    <!-- Ruler Slot 1: 5 Rings in Notches -->
+    <!-- Ruler Slot 1: 5 Rings -->
     <div class="input-row next-slot-ruler" id="r-row-0">
-      <div class="slot-info">
-        <span class="slot-title">1. 5 Rings Notches</span>
-        <span class="slot-hint" id="perRingHint">0 &ndash; 100 (13.8 ticks/ring)</span>
-      </div>
+      <span class="slot-title">1. 5 Rings</span>
       <input type="number" id="fiveRingsInput" step="0.1" min="0" max="100" value="69" oninput="manualRulerUpdate(0)">
     </div>
 
-    <!-- Ruler Slot 2: Pin2Ball Notches -->
+    <!-- Ruler Slot 2: Pin2Ball -->
     <div class="input-row" id="r-row-1">
-      <div class="slot-info">
-        <span class="slot-title">2. Pin2Ball Notches</span>
-        <span class="slot-hint">Ball to Pin ruler ticks (0 &ndash; 100)</span>
-      </div>
+      <span class="slot-title">2. Pin2Ball</span>
       <input type="number" id="p2bNotchesInput" step="0.1" min="0" max="100" value="74" oninput="manualRulerUpdate(1)">
     </div>
 
-    <!-- Ruler Slot 3: Visible SV Notches -->
+    <!-- Ruler Slot 3: Visible SV -->
     <div class="input-row" id="r-row-2">
-      <div class="slot-info">
-        <span class="slot-title">3. Visible SV Notches</span>
-        <span class="slot-hint">Ball to SV end ticks (0 &ndash; 100)</span>
-      </div>
+      <span class="slot-title">3. Visible SV</span>
       <input type="number" id="svNotchesInput" step="0.1" min="0" max="100" value="54.1" oninput="manualRulerUpdate(2)">
     </div>
   </div>
 
   <div class="help-footer" id="helpFooter">
-    <strong>Voice Tips:</strong> Speak all 5 in sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update one field (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>, <em>"SV 1.85"</em>), or say <strong>"Clear"</strong> to reset.
+    <strong>Voice:</strong> Speak sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update by name (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>, <em>"SV 1.85"</em>), or say <strong>"Clear"</strong>.
   </div>
+
+  <!-- Offscreen Canvas & Video Stream for Picture-in-Picture Floating Badge -->
+  <canvas id="pipCanvas" width="320" height="200"></canvas>
+  <video id="pipVideo" muted playsinline></video>
 
 <script>
   // Row 9 Shot View Constants
@@ -632,17 +605,11 @@
 
   let appMode = "rollout"; // "rollout", "target", or "ruler"
   let currentQuadrant = 3;
-  let currentSlot = 0;      // Standard mode slot: 0..4
-  let currentRulerSlot = 0; // Ruler mode slot: 0..2
+  let currentSlot = 0;
+  let currentRulerSlot = 0;
   let recognition = null;
   let isListening = false;
-  let isMiniMode = false;
-
-  function toggleMiniMode(forceState) {
-    isMiniMode = typeof forceState === "boolean" ? forceState : !isMiniMode;
-    document.body.classList.toggle("mini-mode", isMiniMode);
-    document.getElementById("miniBtn").textContent = isMiniMode ? "Expand" : "Mini";
-  }
+  let pipStreamInitialized = false;
 
   function setMode(mode) {
     appMode = mode;
@@ -660,7 +627,6 @@
     rulerBtn.classList.toggle("active", isRuler);
     rulerBtn.classList.toggle("ruler-mode", isRuler);
 
-    // Toggle Hero & Input Sections
     document.getElementById("standardHero").style.display = isRuler ? "none" : "grid";
     document.getElementById("standardInputs").style.display = isRuler ? "none" : "flex";
     document.getElementById("rulerHero").style.display = isRuler ? "grid" : "none";
@@ -678,13 +644,13 @@
 
     if (isRollout) {
       document.getElementById("helpFooter").innerHTML =
-        '<strong>Voice Tips:</strong> Speak all 5 in sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update one field (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>, <em>"SV 1.85"</em>), or say <strong>"Clear"</strong> to reset.';
+        '<strong>Voice:</strong> Speak sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update by name (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>, <em>"SV 1.85"</em>), or say <strong>"Clear"</strong>.';
     } else if (isTarget) {
       document.getElementById("helpFooter").innerHTML =
-        '<strong>Target SV Mode:</strong> Shares Club &amp; Wind. Enter or speak <strong>Pin2Ball</strong> (e.g. <em>"Pin 5.28"</em>) to compute needed Visible SV &amp; ticks.';
+        '<strong>Target SV:</strong> Shares Club &amp; Wind. Enter or speak <strong>Pin2Ball</strong> (e.g. <em>"Pin 5.28"</em>) to compute needed Visible SV &amp; ticks.';
     } else {
       document.getElementById("helpFooter").innerHTML =
-        '<strong>Ruler Mode:</strong> Speak 3 notch values in sequence (<em>"69, 74, 54.1"</em>) or by label (<em>"5 rings 69"</em>, <em>"Pin notches 74"</em>). 5-Ring value also converts Rollout &amp; Target SV into ticks.';
+        '<strong>Ruler:</strong> Speak 3 notch values (<em>"69, 74, 54.1"</em>) or by name (<em>"5 rings 69"</em>, <em>"Pin 74"</em>). 5 Rings also converts Rollout &amp; Target SV into ticks.';
     }
 
     calculate();
@@ -710,11 +676,18 @@
     }
   }
 
+  function updateQuadrantVisual(q) {
+    for (let i = 1; i <= 4; i++) {
+      const wedge = document.getElementById(`q-wedge-${i}`);
+      const num = document.getElementById(`q-num-${i}`);
+      if (wedge) wedge.classList.toggle("active", i === q);
+      if (num) num.classList.toggle("active", i === q);
+    }
+  }
+
   function setQuadrant(q) {
     currentQuadrant = q;
-    document.querySelectorAll(".quad-pill").forEach(btn => {
-      btn.classList.toggle("active", parseInt(btn.dataset.q, 10) === q);
-    });
+    updateQuadrantVisual(q);
     highlightSlot(4);
     calculate();
   }
@@ -747,13 +720,13 @@
 
   function resetAll() {
     if (appMode === "ruler") {
-      // Keep 5 Rings calibration intact unless user clears twice or edits it; clear P2B and SV notches
       document.getElementById("p2bNotchesInput").value = "";
       document.getElementById("svNotchesInput").value = "";
       document.getElementById("rulerP2BOut").textContent = "--";
       document.getElementById("rulerSVOut").textContent = "--";
-      document.getElementById("transcriptText").textContent = "Cleared ruler distances (kept 5-Ring notches).";
+      document.getElementById("transcriptText").textContent = "Cleared ruler distances (kept 5 Rings).";
       highlightRulerSlot(1);
+      updatePiPCanvas();
       return;
     }
 
@@ -765,14 +738,82 @@
       document.getElementById("p2bInput").value = "";
     }
     currentQuadrant = 1;
-    document.querySelectorAll(".quad-pill").forEach(btn => {
-      btn.classList.toggle("active", parseInt(btn.dataset.q, 10) === 1);
-    });
+    updateQuadrantVisual(1);
     document.getElementById("outputValue").textContent = "--";
     document.getElementById("ticksBadge").textContent = "(-- ticks)";
     document.getElementById("transcriptText").textContent = "Cleared. Ready for Club...";
     highlightSlot(0);
+    updatePiPCanvas();
   }
+
+  // Draw live hero badge onto the offscreen canvas for Picture-in-Picture mode
+  function updatePiPCanvas() {
+    const canvas = document.getElementById("pipCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    const isTarget = appMode === "target";
+    const bgColor = isTarget ? "#2dd4bf" : "#facc15";
+    const labelText = isTarget ? "TARGET SV" : "ROLLOUT";
+    const mainVal = document.getElementById("outputValue").textContent || "--";
+    const ticksVal = document.getElementById("ticksBadge").textContent || "";
+    const clubVal = document.getElementById("clubInput").value || "";
+
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.textAlign = "center";
+
+    // Header Label
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText(`${clubVal} • ${labelText}`, canvas.width / 2, 38);
+
+    // Giant Hero Number
+    ctx.font = "900 92px sans-serif";
+    ctx.fillText(mainVal, canvas.width / 2, 128);
+
+    // Ticks Sub-line
+    ctx.font = "800 26px sans-serif";
+    ctx.fillText(ticksVal, canvas.width / 2, 174);
+  }
+
+  async function togglePiP() {
+    const video = document.getElementById("pipVideo");
+    const canvas = document.getElementById("pipCanvas");
+    const pipBtn = document.getElementById("pipBtn");
+
+    try {
+      if (document.pictureInPictureElement) {
+        await document.exitPictureInPicture();
+        pipBtn.classList.remove("active");
+        return;
+      }
+
+      if (!document.pictureInPictureEnabled) {
+        document.getElementById("transcriptText").textContent = "Picture-in-Picture is not supported in this browser.";
+        return;
+      }
+
+      updatePiPCanvas();
+
+      if (!pipStreamInitialized) {
+        const stream = canvas.captureStream(5);
+        video.srcObject = stream;
+        pipStreamInitialized = true;
+      }
+
+      await video.play();
+      await video.requestPictureInPicture();
+      pipBtn.classList.add("active");
+    } catch (err) {
+      document.getElementById("transcriptText").textContent = "Tap PiP again to float badge.";
+    }
+  }
+
+  document.getElementById("pipVideo").addEventListener("leavepictureinpicture", () => {
+    document.getElementById("pipBtn").classList.remove("active");
+  });
 
   // Master Calculation Function
   function calculate() {
@@ -780,10 +821,6 @@
     const fiveRingsNotches = parseFloat(document.getElementById("fiveRingsInput").value);
     const hasCalibration = !isNaN(fiveRingsNotches) && fiveRingsNotches > 0;
     const notchesPerRing = hasCalibration ? (fiveRingsNotches / 5) : NaN;
-
-    document.getElementById("perRingHint").textContent = hasCalibration
-      ? `0 \u2013 100 (${notchesPerRing.toFixed(1)} ticks/ring)`
-      : "0 \u2013 100 notches";
 
     const p2bNotches = parseFloat(document.getElementById("p2bNotchesInput").value);
     const svNotches = parseFloat(document.getElementById("svNotchesInput").value);
@@ -803,7 +840,7 @@
     // 2. Rollout & Target SV Calculations
     const clubCode = document.getElementById("clubInput").value;
     const clubObj = CLUBS[clubCode] || CLUBS.PG;
-    document.getElementById("clubMeta").innerHTML = `${clubCode} &bull; SV Factor ${clubObj.sv.toFixed(2)}`;
+    document.getElementById("clubMeta").innerHTML = `${clubCode} &bull; SV=${clubObj.sv.toFixed(2)}`;
 
     let rawSpeed = parseFloat(document.getElementById("speedInput").value);
     let rawAngle = parseFloat(document.getElementById("angleInput").value);
@@ -812,6 +849,7 @@
     if (isNaN(rawSpeed) || isNaN(rawAngle)) {
       document.getElementById("outputValue").textContent = "--";
       document.getElementById("ticksBadge").textContent = "(-- ticks)";
+      updatePiPCanvas();
       return;
     }
 
@@ -871,6 +909,8 @@
       document.getElementById("outputValue").textContent = "--";
       document.getElementById("ticksBadge").textContent = "(-- ticks)";
     }
+
+    updatePiPCanvas();
   }
 
   // Convert spoken words and common speech-to-text homophones into digits
@@ -912,16 +952,6 @@
     // 1. Reset / Clear commands
     if (/\b(clear|reset|start over|cancel)\b/i.test(text)) {
       resetAll();
-      return;
-    }
-
-    // Mini HUD Voice Commands
-    if (/\b(mini|minimize|compact|collapse)\b/i.test(text) && text.split(/\s+/).length <= 3) {
-      toggleMiniMode(true);
-      return;
-    }
-    if (/\b(expand|full|maximize|open)\b/i.test(text) && text.split(/\s+/).length <= 3) {
-      toggleMiniMode(false);
       return;
     }
 
@@ -969,7 +999,7 @@
         return;
       }
 
-      // Sequential Ruler numbers (Slot 0: 5 Rings, Slot 1: Pin2Ball Notches, Slot 2: SV Notches)
+      // Sequential Ruler numbers (Slot 0: 5 Rings, Slot 1: Pin2Ball, Slot 2: Visible SV)
       const rNums = text.match(/\d+(?:\.\d+)?/g);
       if (rNums && rNums.length > 0) {
         for (const numStr of rNums) {
@@ -1076,9 +1106,7 @@
           const q = Math.round(num);
           if (q >= 1 && q <= 4) {
             currentQuadrant = q;
-            document.querySelectorAll(".quad-pill").forEach(btn => {
-              btn.classList.toggle("active", parseInt(btn.dataset.q, 10) === q);
-            });
+            updateQuadrantVisual(q);
           }
           currentSlot = 4;
         } else if (currentSlot === 4) {
@@ -1173,7 +1201,7 @@
     } else {
       isListening = false;
       btn.classList.remove("listening");
-      label.textContent = "Start Listening";
+      label.textContent = "Start";
       document.getElementById("transcriptText").textContent = "Microphone paused.";
       try { recognition.stop(); } catch (e) {}
     }
