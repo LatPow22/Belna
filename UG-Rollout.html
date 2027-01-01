@@ -19,6 +19,7 @@
     --yellow-text: #0f172a;
     --teal: #2dd4bf;
     --purple: #c084fc;
+    --orange: #fb923c;
     --green: #22c55e;
     --red: #ef4444;
   }
@@ -40,7 +41,6 @@
     min-height: 100vh;
   }
 
-  /* Top Control Bar */
   .controls {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr;
@@ -50,7 +50,7 @@
   button {
     border: none;
     border-radius: 10px;
-    padding: 11px 8px;
+    padding: 10px 8px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
@@ -95,10 +95,10 @@
     background-color: var(--red);
   }
 
-  /* 3-Tab Mode Switcher Toggle */
   .mode-toggle {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
     background-color: var(--card);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -121,6 +121,11 @@
     color: #0f172a;
   }
 
+  .mode-btn.active.notes-mode {
+    background-color: var(--orange);
+    color: #0f172a;
+  }
+
   .mode-btn.active.target-mode {
     background-color: var(--teal);
     color: #0f172a;
@@ -131,7 +136,6 @@
     color: #0f172a;
   }
 
-  /* Live Speech Transcript Banner */
   .transcript-box {
     background: var(--card);
     border: 1px solid var(--border);
@@ -154,7 +158,6 @@
     white-space: nowrap;
   }
 
-  /* Hero Output Card + Wind Arrow (Rollout & Target SV Modes) */
   .hero-grid {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -165,7 +168,7 @@
     background-color: var(--yellow);
     color: var(--yellow-text);
     border-radius: 12px;
-    padding: 10px 10px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -207,7 +210,6 @@
     opacity: 0.85;
   }
 
-  /* Wind Compass Card */
   .compass-card {
     background-color: var(--card);
     border: 1px solid var(--border);
@@ -272,7 +274,6 @@
     font-weight: 600;
   }
 
-  /* Ruler Mode Dual Output Hero */
   .ruler-hero-grid {
     display: none;
     grid-template-columns: 1fr 1fr;
@@ -308,7 +309,6 @@
     font-weight: 800;
   }
 
-  /* Input Slots */
   .inputs-list {
     display: flex;
     flex-direction: column;
@@ -344,30 +344,33 @@
     letter-spacing: 0.04em;
   }
 
-  select, input[type="number"] {
+  select, input[type="number"], input[type="text"], textarea {
     background-color: #0f172a;
     color: var(--text);
     border: 1px solid #475569;
     border-radius: 8px;
     padding: 7px 10px;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
+  }
+
+  input[type="number"] {
     text-align: right;
-    width: 130px;
+    width: 125px;
+    font-size: 17px;
   }
 
   select {
     text-align: left;
-    width: 150px;
+    width: 145px;
     font-size: 15px;
   }
 
-  select:focus, input:focus {
+  select:focus, input:focus, textarea:focus {
     outline: none;
     border-color: var(--accent);
   }
 
-  /* Interactive Circular Quadrant Selector */
   .quad-circle-wrap {
     display: flex;
     align-items: center;
@@ -375,8 +378,8 @@
   }
 
   .quad-svg {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     cursor: pointer;
     overflow: visible;
   }
@@ -406,6 +409,174 @@
     fill: #0f172a;
   }
 
+  #notesView {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .notes-filter-bar {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 6px;
+  }
+
+  .notes-filter-bar select {
+    width: 100%;
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .notes-status-banner {
+    background-color: var(--card);
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .notes-status-banner.empty {
+    border-left-color: #64748b;
+    color: var(--muted);
+  }
+
+  .predrive-box {
+    background-color: rgba(251, 146, 60, 0.15);
+    border: 1px solid var(--orange);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .predrive-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+
+  .pin-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .pin-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pin-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pin-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+
+  .pin-meta {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .pin-setup-text {
+    font-size: 13px;
+    line-height: 1.38;
+    color: var(--text);
+  }
+
+  .tbd-tag {
+    background-color: var(--red);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .small-action-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    border-radius: 6px;
+    background-color: #334155;
+    color: var(--text);
+  }
+
+  .notes-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .btn-orange {
+    background-color: var(--orange);
+    color: #0f172a;
+  }
+
+  .editor-card {
+    background-color: var(--card-active);
+    border: 1.5px solid var(--orange);
+    border-radius: 10px;
+    padding: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+
+  .editor-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .editor-card input, .editor-card select, .editor-card textarea {
+    width: 100%;
+    font-size: 13px;
+    text-align: left;
+    padding: 7px 8px;
+  }
+
+  .editor-card textarea {
+    min-height: 54px;
+    resize: vertical;
+    font-weight: 500;
+  }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    display: none;
+  }
+
   .help-footer {
     font-size: 11px;
     color: var(--muted);
@@ -413,7 +584,6 @@
     padding: 2px;
   }
 
-  /* Hidden PiP Canvas & Video Elements */
   #pipCanvas, #pipVideo {
     position: fixed;
     width: 1px;
@@ -427,7 +597,6 @@
 </head>
 <body>
 
-  <!-- Voice & PiP Controls -->
   <div class="controls">
     <button id="micBtn" onclick="toggleListening()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -439,19 +608,17 @@
     <button id="clearBtn" onclick="resetAll()">Clear</button>
   </div>
 
-  <!-- 3-Tab Mode Switcher Toggle -->
   <div class="mode-toggle" role="tablist">
     <button type="button" class="mode-btn active" id="modeRolloutBtn" onclick="setMode('rollout')">Rollout</button>
+    <button type="button" class="mode-btn" id="modeNotesBtn" onclick="setMode('notes')">Notes</button>
     <button type="button" class="mode-btn" id="modeTargetBtn" onclick="setMode('target')">Target SV</button>
     <button type="button" class="mode-btn" id="modeRulerBtn" onclick="setMode('ruler')">Ruler</button>
   </div>
 
-  <!-- Live Transcript -->
   <div class="transcript-box">
     <span id="transcriptText">Tap "Start" and speak inputs...</span>
   </div>
 
-  <!-- Hero Output Card + Rotating Wind Arrow (Rollout & Target SV Modes) -->
   <div class="hero-grid" id="standardHero">
     <div class="rollout-card" id="heroCard">
       <div class="rollout-label" id="outputLabel">Rollout</div>
@@ -477,7 +644,6 @@
     </div>
   </div>
 
-  <!-- Ruler Mode Hero Output (Pin2Ball Rings & Visible SV Rings) -->
   <div class="ruler-hero-grid" id="rulerHero">
     <div class="ruler-out-card">
       <div class="rollout-label">Pin2Ball Rings</div>
@@ -491,9 +657,7 @@
     </div>
   </div>
 
-  <!-- Standard 5 Sequential Input Slots (Rollout & Target SV Modes) -->
   <div class="inputs-list" id="standardInputs">
-    <!-- Slot 1: Club -->
     <div class="input-row next-slot" id="row-0">
       <span class="slot-title">1. Club</span>
       <select id="clubInput" onchange="manualUpdate(0)">
@@ -511,32 +675,24 @@
       </select>
     </div>
 
-    <!-- Slot 2: Wind Speed -->
     <div class="input-row" id="row-1">
       <span class="slot-title">2. Wind Speed</span>
       <input type="number" id="speedInput" step="0.1" min="0" max="99" value="3.5" oninput="manualUpdate(1)">
     </div>
 
-    <!-- Slot 3: Angle -->
     <div class="input-row" id="row-2">
       <span class="slot-title">3. Angle</span>
       <input type="number" id="angleInput" step="1" min="0" max="90" value="25" oninput="manualUpdate(2)">
     </div>
 
-    <!-- Slot 4: Quadrant Circle -->
     <div class="input-row" id="row-3">
       <span class="slot-title">4. Quadrant</span>
       <div class="quad-circle-wrap">
         <svg class="quad-svg" viewBox="0 0 100 100" aria-label="Quadrant Selector">
-          <!-- Q1: Top-Right (12 to 3 o'clock) -->
           <path id="q-wedge-1" class="quad-wedge" d="M 50 50 L 50 4 A 46 46 0 0 1 96 50 Z" onclick="setQuadrant(1)"/>
-          <!-- Q2: Bottom-Right (3 to 6 o'clock) -->
           <path id="q-wedge-2" class="quad-wedge" d="M 50 50 L 96 50 A 46 46 0 0 1 50 96 Z" onclick="setQuadrant(2)"/>
-          <!-- Q3: Bottom-Left (6 to 9 o'clock) -->
           <path id="q-wedge-3" class="quad-wedge active" d="M 50 50 L 50 96 A 46 46 0 0 1 4 50 Z" onclick="setQuadrant(3)"/>
-          <!-- Q4: Top-Left (9 to 12 o'clock) -->
           <path id="q-wedge-4" class="quad-wedge" d="M 50 50 L 4 50 A 46 46 0 0 1 50 4 Z" onclick="setQuadrant(4)"/>
-
           <text id="q-num-1" class="quad-num" x="68" y="36" text-anchor="middle" dominant-baseline="central">1</text>
           <text id="q-num-2" class="quad-num" x="68" y="68" text-anchor="middle" dominant-baseline="central">2</text>
           <text id="q-num-3" class="quad-num active" x="32" y="68" text-anchor="middle" dominant-baseline="central">3</text>
@@ -545,48 +701,103 @@
       </div>
     </div>
 
-    <!-- Slot 5A: Visible Shot View (Rollout Mode) -->
     <div class="input-row" id="row-4-sv">
       <span class="slot-title">5. Visible SV</span>
       <input type="number" id="svInput" step="0.01" min="0" max="999" value="1.00" oninput="manualUpdate(4)">
     </div>
 
-    <!-- Slot 5B: Pin2Ball (Target SV Mode) -->
     <div class="input-row" id="row-4-p2b" style="display: none;">
       <span class="slot-title">5. Pin2Ball</span>
       <input type="number" id="p2bInput" step="0.01" min="0" max="9999" value="5.28" oninput="manualUpdate(4)">
     </div>
   </div>
 
-  <!-- Ruler Mode 3 Input Slots -->
   <div class="inputs-list" id="rulerInputs" style="display: none;">
-    <!-- Ruler Slot 1: 5 Rings -->
     <div class="input-row next-slot-ruler" id="r-row-0">
       <span class="slot-title">1. 5 Rings</span>
       <input type="number" id="fiveRingsInput" step="0.1" min="0" max="100" value="69" oninput="manualRulerUpdate(0)">
     </div>
 
-    <!-- Ruler Slot 2: Pin2Ball -->
     <div class="input-row" id="r-row-1">
       <span class="slot-title">2. Pin2Ball</span>
       <input type="number" id="p2bNotchesInput" step="0.1" min="0" max="100" value="74" oninput="manualRulerUpdate(1)">
     </div>
 
-    <!-- Ruler Slot 3: Visible SV -->
     <div class="input-row" id="r-row-2">
       <span class="slot-title">3. Visible SV</span>
       <input type="number" id="svNotchesInput" step="0.1" min="0" max="100" value="54.1" oninput="manualRulerUpdate(2)">
     </div>
   </div>
 
-  <div class="help-footer" id="helpFooter">
-    <strong>Voice:</strong> Speak sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update by name (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>, <em>"SV 1.85"</em>), or say <strong>"Clear"</strong>.
+  <div id="notesView">
+    <div class="notes-filter-bar">
+      <select id="noteCourseSelect" onchange="onCourseFilterChange()"></select>
+      <select id="noteHoleSelect" onchange="renderHoleNotes()"></select>
+    </div>
+
+    <div class="notes-status-banner" id="notesStatusBanner">
+      <span id="notesStatusText">Loading notes...</span>
+      <button type="button" class="small-action-btn btn-orange" onclick="openNoteEditor()">+ Add / Edit</button>
+    </div>
+
+    <div class="predrive-box" id="preDriveBox" style="display: none;">
+      <div class="predrive-label">Pre-Drive</div>
+      <div id="preDriveText"></div>
+    </div>
+
+    <div class="pin-cards-list" id="pinCardsList"></div>
+
+    <div class="editor-card" id="newCourseCard">
+      <div class="editor-header">
+        <span>Register New Course</span>
+        <button type="button" class="small-action-btn" onclick="closeNewCourseCard()">Cancel</button>
+      </div>
+      <input type="text" id="newCourseNameInput" placeholder="Full Course Name (e.g. Princess Dunes)">
+      <div class="editor-row-2">
+        <input type="text" id="newCourseCodeInput" maxlength="4" placeholder="Unique Code (e.g. PDN)" style="text-transform: uppercase;">
+        <input type="number" id="newCourseHoleInput" min="1" max="18" placeholder="Hole #">
+      </div>
+      <div class="error-msg" id="newCourseError">Course code already exists! Pick a unique code.</div>
+      <button type="button" class="btn-orange" onclick="saveNewCourse()">Save Course &amp; Open Note</button>
+    </div>
+
+    <div class="editor-card" id="noteEditorCard">
+      <div class="editor-header">
+        <span id="editorModeBadge">Adding New Pin Note</span>
+        <button type="button" class="small-action-btn" onclick="closeNoteEditor()">Cancel</button>
+      </div>
+      <div class="editor-row-2">
+        <select id="editCourseSelect"></select>
+        <input type="number" id="editHoleInput" min="1" max="18" placeholder="Hole #">
+      </div>
+      <div class="editor-row-2">
+        <input type="text" id="editPinInput" placeholder="Pin Placement (e.g. Front right)" oninput="checkExistingRecordMatch()">
+        <select id="editParSelect">
+          <option value="3">Par 3</option>
+          <option value="4" selected>Par 4</option>
+          <option value="5">Par 5</option>
+        </select>
+      </div>
+      <textarea id="editSetupInput" placeholder="Setup notes (e.g. Setup .05 closer, slight R2L)..."></textarea>
+      <input type="text" id="editPreDriveInput" placeholder="Pre-Drive notes (optional)">
+      <div class="editor-row-2">
+        <button type="button" class="small-action-btn" id="toggleUpsertBtn" onclick="forceNewRecordMode()">Force New Pin</button>
+        <button type="button" class="btn-orange" onclick="saveNoteRecord()">Save Note</button>
+      </div>
+    </div>
+
+    <div class="notes-toolbar">
+      <button type="button" class="small-action-btn" onclick="openNewCourseCard()">+ New Course</button>
+      <button type="button" class="small-action-btn btn-orange" onclick="exportNotesCSV()">Export CSV</button>
+    </div>
   </div>
 
-  <!-- Offscreen Canvas & Video Stream for Picture-in-Picture Floating Badge -->
+  <div class="help-footer" id="helpFooter">
+    <strong>Voice:</strong> Speak sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update by name (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>), or say a hole (<em>"Abu Dhabi 9"</em>).
+  </div>
+
   <canvas id="pipCanvas" width="320" height="200"></canvas>
   <video id="pipVideo" muted playsinline></video>
-
 <script>
   // Row 9 Shot View Constants
   const CLUBS = {
@@ -603,7 +814,45 @@
     SR: { name: "Stingray", sv: 0.94, aliases: ["sr", "stingray", "sting ray"] }
   };
 
-  let appMode = "rollout"; // "rollout", "target", or "ruler"
+  // Master 30-Course Dictionary
+  const DEFAULT_COURSES = {
+    AD: "Abu Dhabi",
+    AG: "Aspen Glen",
+    BB: "Bear's Best",
+    BH: "Bay Hill",
+    BN: "Banff",
+    CH: "Close House",
+    CR: "Craig Ranch",
+    CW: "Chateau Whistler",
+    DK: "Daihakone",
+    DS: "Dinah Shore",
+    FS: "Firestone",
+    HH: "Hallowed Hills",
+    HT: "Harbour Town",
+    ID: "Ice Dragon",
+    JPL: "Jasper Park",
+    LD: "London",
+    LSB: "Links at Spanish Bay",
+    LT: "Latrobe",
+    PB: "Pebble Beach",
+    PD: "Pete Dye",
+    PH: "Princess Himalayan",
+    RN: "Royal Norwich",
+    RPF: "Randpark Firethorn",
+    SB: "Sadiyaat Beach",
+    SF: "Sedgefield",
+    SH: "Spyglass Hill",
+    TP: "Torrey Pines",
+    WC: "Wolf Creek",
+    WP: "Whispering Pines",
+    YL: "Yas Links"
+  };
+
+  let courseMap = {};
+  let notesDB = [];
+  let matchedEditIndex = -1;
+
+  let appMode = "rollout"; // "rollout", "notes", "target", "ruler"
   let currentQuadrant = 3;
   let currentSlot = 0;
   let currentRulerSlot = 0;
@@ -611,13 +860,442 @@
   let isListening = false;
   let pipStreamInitialized = false;
 
+  // --- INITIALIZE COURSES & NOTES DATABASE ---
+  async function initNotesSystem() {
+    const savedCourses = localStorage.getItem("ug_courses_v1");
+    courseMap = savedCourses ? { ...DEFAULT_COURSES, ...JSON.parse(savedCourses) } : { ...DEFAULT_COURSES };
+
+    const savedNotes = localStorage.getItem("ug_notes_v1");
+    if (savedNotes) {
+      notesDB = JSON.parse(savedNotes);
+      populateCourseDropdowns();
+      onCourseFilterChange();
+    }
+
+    try {
+      const resp = await fetch("notes.csv?t=" + Date.now());
+      if (resp.ok) {
+        const csvText = await resp.text();
+        const parsed = parseCSV(csvText);
+        if (parsed.length > 0) {
+          if (!savedNotes || notesDB.length === 0) {
+            notesDB = parsed;
+            saveNotesToLocal();
+          }
+          populateCourseDropdowns();
+          onCourseFilterChange();
+        }
+      }
+    } catch (e) {}
+
+    if (notesDB.length === 0) {
+      populateCourseDropdowns();
+      onCourseFilterChange();
+    }
+  }
+
+  function saveNotesToLocal() {
+    localStorage.setItem("ug_notes_v1", JSON.stringify(notesDB));
+    localStorage.setItem("ug_courses_v1", JSON.stringify(courseMap));
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let currentRow = [];
+    let currentCell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1];
+
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          currentCell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          currentCell += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          currentRow.push(currentCell.trim());
+          currentCell = "";
+        } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+          if (ch === "\r") i++;
+          currentRow.push(currentCell.trim());
+          if (currentRow.some(c => c !== "")) rows.push(currentRow);
+          currentRow = [];
+          currentCell = "";
+        } else {
+          currentCell += ch;
+        }
+      }
+    }
+    if (currentCell !== "" || currentRow.length > 0) {
+      currentRow.push(currentCell.trim());
+      if (currentRow.some(c => c !== "")) rows.push(currentRow);
+    }
+
+    if (rows.length < 2) return [];
+    const records = [];
+    for (let r = 1; r < rows.length; r++) {
+      const cols = rows[r];
+      if (!cols[0] || !cols[1]) continue;
+      records.push({
+        course: cols[0].toUpperCase(),
+        hole: parseInt(cols[1], 10),
+        par: parseInt(cols[2], 10) || 4,
+        updated: cols[3] || getTodayStr(),
+        pin: cols[4] || "Middle",
+        setup: cols[5] || "",
+        preDrive: cols[6] || ""
+      });
+    }
+    return records;
+  }
+
+  function getTodayStr() {
+    const d = new Date();
+    return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+  }
+
+  function populateCourseDropdowns() {
+    const filterSel = document.getElementById("noteCourseSelect");
+    const editSel = document.getElementById("editCourseSelect");
+    const prevFilter = filterSel.value;
+
+    const codes = Object.keys(courseMap).sort();
+    filterSel.innerHTML = "";
+    editSel.innerHTML = "";
+
+    for (const code of codes) {
+      const label = `${code} - ${courseMap[code]}`;
+      filterSel.add(new Option(label, code));
+      editSel.add(new Option(label, code));
+    }
+
+    if (prevFilter && courseMap[prevFilter]) {
+      filterSel.value = prevFilter;
+    } else if (notesDB.length > 0) {
+      filterSel.value = notesDB[0].course;
+    }
+  }
+
+  function onCourseFilterChange() {
+    const courseCode = document.getElementById("noteCourseSelect").value;
+    const holeSel = document.getElementById("noteHoleSelect");
+    const prevHole = parseInt(holeSel.value, 10);
+
+    const notedHoles = new Set(notesDB.filter(n => n.course === courseCode).map(n => n.hole));
+    holeSel.innerHTML = "";
+
+    let firstNoted = null;
+    for (let h = 1; h <= 18; h++) {
+      const hasNotes = notedHoles.has(h);
+      if (hasNotes && firstNoted === null) firstNoted = h;
+      const label = hasNotes ? `Hole ${h} \u2022` : `Hole ${h}`;
+      holeSel.add(new Option(label, h));
+    }
+
+    if (prevHole >= 1 && prevHole <= 18) {
+      holeSel.value = prevHole;
+    } else if (firstNoted !== null) {
+      holeSel.value = firstNoted;
+    } else {
+      holeSel.value = 1;
+    }
+
+    renderHoleNotes();
+  }
+
+  function renderHoleNotes() {
+    const courseCode = document.getElementById("noteCourseSelect").value;
+    const holeNum = parseInt(document.getElementById("noteHoleSelect").value, 10);
+    const matches = notesDB
+      .map((rec, idx) => ({ ...rec, _idx: idx }))
+      .filter(n => n.course === courseCode && n.hole === holeNum);
+
+    const banner = document.getElementById("notesStatusBanner");
+    const statusText = document.getElementById("notesStatusText");
+    const preDriveBox = document.getElementById("preDriveBox");
+    const preDriveText = document.getElementById("preDriveText");
+    const cardsList = document.getElementById("pinCardsList");
+
+    cardsList.innerHTML = "";
+
+    if (matches.length === 0) {
+      banner.classList.add("empty");
+      statusText.textContent = `${courseCode} Hole ${holeNum}   No notes yet`;
+      preDriveBox.style.display = "none";
+      return;
+    }
+
+    banner.classList.remove("empty");
+    const parVal = matches[0].par || 4;
+    statusText.textContent = `${courseCode} Hole ${holeNum} (Par ${parVal}) \u2022 ${matches.length} pin${matches.length > 1 ? "s" : ""}`;
+
+    const preDrives = [...new Set(matches.map(m => m.preDrive).filter(Boolean))];
+    if (preDrives.length > 0) {
+      preDriveBox.style.display = "block";
+      preDriveText.textContent = preDrives.join(" | ");
+    } else {
+      preDriveBox.style.display = "none";
+    }
+
+    for (const item of matches) {
+      const card = document.createElement("div");
+      card.className = "pin-card";
+
+      const formattedSetup = escapeHTML(item.setup || "(No setup note)")
+        .replace(/\bTBD\b/gi, '<span class="tbd-tag">TBD</span>');
+
+      card.innerHTML = `
+        <div class="pin-card-header">
+          <span class="pin-title">${escapeHTML(item.pin)}</span>
+          <div>
+            <span class="pin-meta">${escapeHTML(item.updated)}</span>
+            <button type="button" class="small-action-btn" style="margin-left:6px;" onclick="editSpecificNote(${item._idx})">Edit</button>
+          </div>
+        </div>
+        <div class="pin-setup-text">${formattedSetup}</div>
+      `;
+      cardsList.appendChild(card);
+    }
+  }
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // --- POST-SHOT SMART UPSERT EDITOR ---
+  function normalizePinLabel(pinStr) {
+    return pinStr
+      .toLowerCase()
+      .replace(/\b(mid|middle)\b/g, "middle")
+      .replace(/\b(top|upper|back)\b/g, "back")
+      .replace(/\b(bottom|lower|front)\b/g, "front")
+      .replace(/ish\b/g, "")
+      .replace(/[^a-z0-9\s]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function openNoteEditor(prefillPin = "", prefillSetup = "") {
+    closeNewCourseCard();
+    const courseCode = document.getElementById("noteCourseSelect").value;
+    const holeNum = parseInt(document.getElementById("noteHoleSelect").value, 10);
+
+    document.getElementById("editCourseSelect").value = courseCode;
+    document.getElementById("editHoleInput").value = holeNum;
+    document.getElementById("editPinInput").value = prefillPin;
+    document.getElementById("editSetupInput").value = prefillSetup;
+    document.getElementById("editPreDriveInput").value = "";
+
+    const existingHole = notesDB.find(n => n.course === courseCode && n.hole === holeNum);
+    if (existingHole) {
+      document.getElementById("editParSelect").value = existingHole.par || 4;
+      document.getElementById("editPreDriveInput").value = existingHole.preDrive || "";
+    }
+
+    document.getElementById("noteEditorCard").style.display = "flex";
+    checkExistingRecordMatch();
+  }
+
+  function editSpecificNote(idx) {
+    const rec = notesDB[idx];
+    if (!rec) return;
+    closeNewCourseCard();
+    matchedEditIndex = idx;
+
+    document.getElementById("editCourseSelect").value = rec.course;
+    document.getElementById("editHoleInput").value = rec.hole;
+    document.getElementById("editParSelect").value = rec.par || 4;
+    document.getElementById("editPinInput").value = rec.pin;
+    document.getElementById("editSetupInput").value = rec.setup;
+    document.getElementById("editPreDriveInput").value = rec.preDrive;
+
+    document.getElementById("editorModeBadge").textContent = "Editing Existing Pin";
+    document.getElementById("toggleUpsertBtn").style.display = "inline-block";
+    document.getElementById("noteEditorCard").style.display = "flex";
+  }
+
+  function checkExistingRecordMatch() {
+    const courseCode = document.getElementById("editCourseSelect").value;
+    const holeNum = parseInt(document.getElementById("editHoleInput").value, 10);
+    const pinRaw = document.getElementById("editPinInput").value.trim();
+    const normTarget = normalizePinLabel(pinRaw);
+
+    if (!normTarget) {
+      matchedEditIndex = -1;
+      document.getElementById("editorModeBadge").textContent = "Adding New Pin Note";
+      document.getElementById("toggleUpsertBtn").style.display = "none";
+      return;
+    }
+
+    const foundIdx = notesDB.findIndex(n =>
+      n.course === courseCode &&
+      n.hole === holeNum &&
+      normalizePinLabel(n.pin) === normTarget
+    );
+
+    if (foundIdx >= 0) {
+      matchedEditIndex = foundIdx;
+      const rec = notesDB[foundIdx];
+      document.getElementById("editorModeBadge").textContent = `Updating Existing (${rec.pin})`;
+      document.getElementById("toggleUpsertBtn").style.display = "inline-block";
+      if (!document.getElementById("editSetupInput").value) {
+        document.getElementById("editSetupInput").value = rec.setup;
+      }
+      if (!document.getElementById("editPreDriveInput").value) {
+        document.getElementById("editPreDriveInput").value = rec.preDrive;
+      }
+    } else {
+      matchedEditIndex = -1;
+      document.getElementById("editorModeBadge").textContent = "Adding New Pin Note";
+      document.getElementById("toggleUpsertBtn").style.display = "none";
+    }
+  }
+
+  function forceNewRecordMode() {
+    matchedEditIndex = -1;
+    document.getElementById("editorModeBadge").textContent = "Adding as Separate New Pin";
+    document.getElementById("toggleUpsertBtn").style.display = "none";
+  }
+
+  function closeNoteEditor() {
+    document.getElementById("noteEditorCard").style.display = "none";
+  }
+
+  function saveNoteRecord() {
+    const course = document.getElementById("editCourseSelect").value;
+    const hole = parseInt(document.getElementById("editHoleInput").value, 10) || 1;
+    const par = parseInt(document.getElementById("editParSelect").value, 10) || 4;
+    const pin = document.getElementById("editPinInput").value.trim() || "Middle";
+    const setup = document.getElementById("editSetupInput").value.trim();
+    const preDrive = document.getElementById("editPreDriveInput").value.trim();
+    const today = getTodayStr();
+
+    const recordObj = { course, hole, par, updated: today, pin, setup, preDrive };
+
+    if (matchedEditIndex >= 0 && notesDB[matchedEditIndex]) {
+      notesDB[matchedEditIndex] = recordObj;
+    } else {
+      notesDB.push(recordObj);
+    }
+
+    notesDB.sort((a, b) => a.course.localeCompare(b.course) || a.hole - b.hole);
+    saveNotesToLocal();
+
+    document.getElementById("noteCourseSelect").value = course;
+    onCourseFilterChange();
+    document.getElementById("noteHoleSelect").value = hole;
+    renderHoleNotes();
+    closeNoteEditor();
+    document.getElementById("transcriptText").textContent = `Saved ${course} Hole ${hole} (${pin})`;
+  }
+
+  // --- NEW COURSE REGISTRATION (WITH DUPLICATE INITIALS CHECK) ---
+  function openNewCourseCard(prefillName = "", prefillHole = "") {
+    closeNoteEditor();
+    document.getElementById("newCourseNameInput").value = prefillName;
+    document.getElementById("newCourseCodeInput").value = "";
+    document.getElementById("newCourseHoleInput").value = prefillHole;
+    document.getElementById("newCourseError").style.display = "none";
+    document.getElementById("newCourseCard").style.display = "flex";
+  }
+
+  function closeNewCourseCard() {
+    document.getElementById("newCourseCard").style.display = "none";
+  }
+
+  function saveNewCourse() {
+    const fullName = document.getElementById("newCourseNameInput").value.trim();
+    const code = document.getElementById("newCourseCodeInput").value.trim().toUpperCase();
+    const hole = parseInt(document.getElementById("newCourseHoleInput").value, 10) || 1;
+    const errBox = document.getElementById("newCourseError");
+
+    if (!fullName || !code) {
+      errBox.textContent = "Please enter both full course name and unique initials.";
+      errBox.style.display = "block";
+      return;
+    }
+
+    if (courseMap[code]) {
+      errBox.textContent = `Code "${code}" already exists (${courseMap[code]}). Pick unique initials!`;
+      errBox.style.display = "block";
+      return;
+    }
+
+    courseMap[code] = fullName;
+    saveNotesToLocal();
+    populateCourseDropdowns();
+
+    document.getElementById("noteCourseSelect").value = code;
+    onCourseFilterChange();
+    document.getElementById("noteHoleSelect").value = hole;
+    renderHoleNotes();
+    closeNewCourseCard();
+    openNoteEditor();
+  }
+
+  // --- EXPORT COMPLETE CSV FOR GITHUB SYNC ---
+  function exportNotesCSV() {
+    const header = ["Course", "Hole", "Par", "Last updated", "Pin Placement", "Setup", "Pre-Drive"];
+    const lines = [header.join(",")];
+
+    const csvEscape = (val) => {
+      const s = String(val ?? "");
+      if (s.includes(",") || s.includes('"') || s.includes("\n")) {
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+      return s;
+    };
+
+    for (const r of notesDB) {
+      lines.push([
+        csvEscape(r.course),
+        csvEscape(r.hole),
+        csvEscape(r.par),
+        csvEscape(r.updated),
+        csvEscape(r.pin),
+        csvEscape(r.setup),
+        csvEscape(r.preDrive)
+      ].join(","));
+    }
+
+    const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "notes.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    document.getElementById("transcriptText").textContent = `Exported ${notesDB.length} records to notes.csv`;
+  }
+
+  // --- MODE SWITCHING & CALCULATOR LOGIC ---
   function setMode(mode) {
     appMode = mode;
     const isRollout = mode === "rollout";
+    const isNotes = mode === "notes";
     const isTarget = mode === "target";
     const isRuler = mode === "ruler";
 
     document.getElementById("modeRolloutBtn").classList.toggle("active", isRollout);
+
+    const notesBtn = document.getElementById("modeNotesBtn");
+    notesBtn.classList.toggle("active", isNotes);
+    notesBtn.classList.toggle("notes-mode", isNotes);
 
     const targetBtn = document.getElementById("modeTargetBtn");
     targetBtn.classList.toggle("active", isTarget);
@@ -627,30 +1305,34 @@
     rulerBtn.classList.toggle("active", isRuler);
     rulerBtn.classList.toggle("ruler-mode", isRuler);
 
-    document.getElementById("standardHero").style.display = isRuler ? "none" : "grid";
-    document.getElementById("standardInputs").style.display = isRuler ? "none" : "flex";
+    document.getElementById("standardHero").style.display = (isRollout || isTarget) ? "grid" : "none";
+    document.getElementById("standardInputs").style.display = (isRollout || isTarget) ? "flex" : "none";
     document.getElementById("rulerHero").style.display = isRuler ? "grid" : "none";
     document.getElementById("rulerInputs").style.display = isRuler ? "flex" : "none";
+    document.getElementById("notesView").style.display = isNotes ? "flex" : "none";
 
-    if (!isRuler) {
+    if (isRollout || isTarget) {
       document.getElementById("heroCard").classList.toggle("target-sv-card", isTarget);
       document.getElementById("outputLabel").textContent = isTarget ? "Target SV" : "Rollout";
       document.getElementById("row-4-sv").style.display = isTarget ? "none" : "grid";
       document.getElementById("row-4-p2b").style.display = isTarget ? "grid" : "none";
       highlightSlot(currentSlot);
-    } else {
+    } else if (isRuler) {
       highlightRulerSlot(currentRulerSlot);
     }
 
     if (isRollout) {
       document.getElementById("helpFooter").innerHTML =
-        '<strong>Voice:</strong> Speak sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update by name (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>, <em>"SV 1.85"</em>), or say <strong>"Clear"</strong>.';
+        '<strong>Voice:</strong> Speak sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update by name (<em>"Speed 4.2"</em>), or say a hole (<em>"Abu Dhabi 9"</em>).';
+    } else if (isNotes) {
+      document.getElementById("helpFooter").innerHTML =
+        '<strong>Notes:</strong> Say course &amp; hole (<em>"Abu Dhabi 9"</em> or <em>"AD 9"</em>) to view, or <em>"Edit AD 9 far right"</em> post-shot.';
     } else if (isTarget) {
       document.getElementById("helpFooter").innerHTML =
-        '<strong>Target SV:</strong> Shares Club &amp; Wind. Enter or speak <strong>Pin2Ball</strong> (e.g. <em>"Pin 5.28"</em>) to compute needed Visible SV &amp; ticks.';
+        '<strong>Target SV:</strong> Shares Club &amp; Wind. Enter or speak <strong>Pin2Ball</strong> (e.g. <em>"Pin 5.28"</em>) to compute needed Visible SV.';
     } else {
       document.getElementById("helpFooter").innerHTML =
-        '<strong>Ruler:</strong> Speak 3 notch values (<em>"69, 74, 54.1"</em>) or by name (<em>"5 rings 69"</em>, <em>"Pin 74"</em>). 5 Rings also converts Rollout &amp; Target SV into ticks.';
+        '<strong>Ruler:</strong> Speak 3 notch values (<em>"69, 74, 54.1"</em>) or by name (<em>"5 rings 69"</em>, <em>"Pin 74"</em>).';
     }
 
     calculate();
@@ -719,6 +1401,13 @@
   }
 
   function resetAll() {
+    if (appMode === "notes") {
+      closeNoteEditor();
+      closeNewCourseCard();
+      document.getElementById("transcriptText").textContent = "Closed note editor.";
+      return;
+    }
+
     if (appMode === "ruler") {
       document.getElementById("p2bNotchesInput").value = "";
       document.getElementById("svNotchesInput").value = "";
@@ -746,7 +1435,6 @@
     updatePiPCanvas();
   }
 
-  // Draw live hero badge onto the offscreen canvas for Picture-in-Picture mode
   function updatePiPCanvas() {
     const canvas = document.getElementById("pipCanvas");
     if (!canvas) return;
@@ -765,15 +1453,12 @@
     ctx.fillStyle = "#0f172a";
     ctx.textAlign = "center";
 
-    // Header Label
     ctx.font = "800 22px sans-serif";
-    ctx.fillText(`${clubVal} • ${labelText}`, canvas.width / 2, 38);
+    ctx.fillText(`${clubVal} \u2022 ${labelText}`, canvas.width / 2, 38);
 
-    // Giant Hero Number
     ctx.font = "900 92px sans-serif";
     ctx.fillText(mainVal, canvas.width / 2, 128);
 
-    // Ticks Sub-line
     ctx.font = "800 26px sans-serif";
     ctx.fillText(ticksVal, canvas.width / 2, 174);
   }
@@ -815,9 +1500,7 @@
     document.getElementById("pipBtn").classList.remove("active");
   });
 
-  // Master Calculation Function
   function calculate() {
-    // 1. Ruler Calibration & Conversions
     const fiveRingsNotches = parseFloat(document.getElementById("fiveRingsInput").value);
     const hasCalibration = !isNaN(fiveRingsNotches) && fiveRingsNotches > 0;
     const notchesPerRing = hasCalibration ? (fiveRingsNotches / 5) : NaN;
@@ -837,7 +1520,6 @@
       document.getElementById("rulerSVOut").textContent = "--";
     }
 
-    // 2. Rollout & Target SV Calculations
     const clubCode = document.getElementById("clubInput").value;
     const clubObj = CLUBS[clubCode] || CLUBS.PG;
     document.getElementById("clubMeta").innerHTML = `${clubCode} &bull; SV=${clubObj.sv.toFixed(2)}`;
@@ -913,7 +1595,7 @@
     updatePiPCanvas();
   }
 
-  // Convert spoken words and common speech-to-text homophones into digits
+  // --- SPEECH NORMALIZATION & COURSE/HOLE MATCHING ---
   function normalizeSpokenText(text) {
     const wordMap = {
       "zero": "0",
@@ -926,12 +1608,31 @@
       "seven": "7",
       "eight": "8", "ate": "8",
       "nine": "9",
+      "ten": "10", "eleven": "11", "twelve": "12", "thirteen": "13",
+      "fourteen": "14", "fifteen": "15", "sixteen": "16", "seventeen": "17", "eighteen": "18",
       "point": "."
     };
     let cleaned = text.toLowerCase().trim();
-    cleaned = cleaned.replace(/\b(zero|one|won|first|two|to|too|second|three|tree|free|third|four|for|fore|fourth|forth|five|six|seven|eight|ate|nine|point)\b/g, m => wordMap[m]);
+    cleaned = cleaned.replace(/\b(zero|one|won|first|two|to|too|second|three|tree|free|third|four|for|fore|fourth|forth|five|six|seven|eight|ate|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|point)\b/g, m => wordMap[m]);
     cleaned = cleaned.replace(/(\d)\s*\.\s*(\d)/g, "$1.$2");
     return cleaned;
+  }
+
+  function findCourseInText(normText) {
+    const entries = Object.entries(courseMap).sort((a, b) => b[1].length - a[1].length);
+    for (const [code, name] of entries) {
+      const cleanName = name.toLowerCase().replace(/[^a-z0-9\s]/g, "");
+      if (cleanName && normText.includes(cleanName)) {
+        return { code, matchedText: cleanName };
+      }
+    }
+    for (const code of Object.keys(courseMap)) {
+      const regex = new RegExp(`\\b${code.toLowerCase()}\\b`, "i");
+      if (regex.test(normText)) {
+        return { code, matchedText: code.toLowerCase() };
+      }
+    }
+    return null;
   }
 
   function findClubInText(text) {
@@ -949,13 +1650,15 @@
     const text = normalizeSpokenText(rawTranscript);
     document.getElementById("transcriptText").textContent = `"${rawTranscript}"`;
 
-    // 1. Reset / Clear commands
     if (/\b(clear|reset|start over|cancel)\b/i.test(text)) {
       resetAll();
       return;
     }
 
-    // 2. Mode Switch Voice Commands
+    if (/\b(notes mode|open notes|notes)\b/i.test(text) && text.split(/\s+/).length <= 3) {
+      setMode("notes");
+      return;
+    }
     if (/\b(ruler mode|open ruler|ruler)\b/i.test(text) && text.split(/\s+/).length <= 3) {
       setMode("ruler");
       return;
@@ -969,7 +1672,45 @@
       return;
     }
 
-    // 3. Ruler Mode Voice Parsing
+    const isEditIntent = /\b(edit|update|add|new note|post shot)\b/i.test(text);
+    const isNewCourseIntent = /\b(new course|register course)\b/i.test(text);
+    const courseMatch = findCourseInText(text);
+    const holeNumMatch = text.match(/\b(?:hole\s*)?([1-9]|1[0-8])\b/);
+
+    if (isNewCourseIntent && !courseMatch) {
+      const stripped = text.replace(/\b(new course|register course|hole|\d+)\b/g, "").trim();
+      const titleName = stripped.replace(/\b\w/g, c => c.toUpperCase());
+      setMode("notes");
+      openNewCourseCard(titleName, holeNumMatch ? holeNumMatch[1] : "");
+      return;
+    }
+
+    if (!courseMatch && holeNumMatch && (appMode === "notes" || /\b(notes|hole)\b/i.test(text))) {
+      const beforeHole = text.split(holeNumMatch[0])[0].replace(/\b(notes|edit|update|add|hole)\b/g, "").trim();
+      if (beforeHole.length >= 3 && !findClubInText(beforeHole)) {
+        const titleName = beforeHole.replace(/\b\w/g, c => c.toUpperCase());
+        setMode("notes");
+        openNewCourseCard(titleName, holeNumMatch[1]);
+        return;
+      }
+    }
+
+    if (courseMatch && holeNumMatch) {
+      const holeVal = parseInt(holeNumMatch[1], 10);
+      setMode("notes");
+      document.getElementById("noteCourseSelect").value = courseMatch.code;
+      onCourseFilterChange();
+      document.getElementById("noteHoleSelect").value = holeVal;
+      renderHoleNotes();
+
+      const afterHole = text.split(holeNumMatch[0]).slice(1).join(" ").trim();
+      if (isEditIntent || afterHole.length >= 3) {
+        const formattedPin = afterHole ? afterHole.replace(/\b\w/g, c => c.toUpperCase()) : "";
+        openNoteEditor(formattedPin, "");
+      }
+      return;
+    }
+
     if (appMode === "ruler") {
       let handledRuler = false;
 
@@ -980,14 +1721,14 @@
         handledRuler = true;
       }
 
-      const p2bNotchMatch = text.match(/\b(?:pin\s*2\s*ball|pin\s*to\s*ball|pin|p2b)\s*(?:notches|ticks)?\s*(\d+(?:\.\d+)?)/i);
+      const p2bNotchMatch = text.match(/\b(?:pin\s*2\s*ball|pin\s*to\s*ball|pin|p2b)\s*(\d+(?:\.\d+)?)/i);
       if (p2bNotchMatch) {
         document.getElementById("p2bNotchesInput").value = parseFloat(p2bNotchMatch[1]);
         highlightRulerSlot(2);
         handledRuler = true;
       }
 
-      const svNotchMatch = text.match(/\b(?:sv|shot\s*view|view)\s*(?:notches|ticks)?\s*(\d+(?:\.\d+)?)/i);
+      const svNotchMatch = text.match(/\b(?:sv|shot\s*view|view)\s*(\d+(?:\.\d+)?)/i);
       if (svNotchMatch) {
         document.getElementById("svNotchesInput").value = parseFloat(svNotchMatch[1]);
         highlightRulerSlot(0);
@@ -999,7 +1740,6 @@
         return;
       }
 
-      // Sequential Ruler numbers (Slot 0: 5 Rings, Slot 1: Pin2Ball, Slot 2: Visible SV)
       const rNums = text.match(/\d+(?:\.\d+)?/g);
       if (rNums && rNums.length > 0) {
         for (const numStr of rNums) {
@@ -1021,7 +1761,6 @@
       return;
     }
 
-    // 4. Labeled Overrides (Rollout & Target SV Modes)
     let handledLabeled = false;
 
     const clubMatch = findClubInText(text);
@@ -1078,7 +1817,6 @@
       return;
     }
 
-    // 5. Sequential Parsing (Club -> Speed -> Angle -> Quadrant -> SV or Pin2Ball)
     if (clubMatch) {
       document.getElementById("clubInput").value = clubMatch;
       currentSlot = 1;
@@ -1125,7 +1863,6 @@
     calculate();
   }
 
-  // Initialize Speech Recognition (Android Chrome Optimized)
   function initSpeech() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
@@ -1207,8 +1944,9 @@
     }
   }
 
-  // Run initial calculation on load
+  // Boot App
   calculate();
+  initNotesSystem();
 </script>
 </body>
 </html>
