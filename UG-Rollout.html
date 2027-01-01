@@ -796,7 +796,7 @@
     <strong>Voice:</strong> Speak sequence (<em>"Pegasus, 3.5, 25, 3, 1.65"</em>), update by name (<em>"Speed 4.2"</em>, <em>"Quad 3"</em>), or say a hole (<em>"Abu Dhabi 9"</em>).
   </div>
 
-  <canvas id="pipCanvas" width="320" height="200"></canvas>
+  <canvas id="pipCanvas" width="240" height="88"></canvas>
   <video id="pipVideo" muted playsinline></video>
 <script>
   // Row 9 Shot View Constants
@@ -1435,33 +1435,35 @@
     updatePiPCanvas();
   }
 
-  function updatePiPCanvas() {
-    const canvas = document.getElementById("pipCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+function updatePiPCanvas() {
+  const canvas = document.getElementById("pipCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
 
-    const isTarget = appMode === "target";
-    const bgColor = isTarget ? "#2dd4bf" : "#facc15";
-    const labelText = isTarget ? "TARGET SV" : "ROLLOUT";
-    const mainVal = document.getElementById("outputValue").textContent || "--";
-    const ticksVal = document.getElementById("ticksBadge").textContent || "";
-    const clubVal = document.getElementById("clubInput").value || "";
+  const isTarget = appMode === "target";
+  const bgColor = isTarget ? "#2dd4bf" : "#facc15";
+  const labelText = isTarget ? "TARGET SV" : "ROLLOUT";
+  const mainVal = document.getElementById("outputValue").textContent || "--";
+  const ticksVal = document.getElementById("ticksBadge").textContent || "";
+  const clubVal = document.getElementById("clubInput").value || "";
 
-    ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "#0f172a";
-    ctx.textAlign = "center";
+  ctx.fillStyle = "#0f172a";
+  ctx.textAlign = "center";
 
-    ctx.font = "800 22px sans-serif";
-    ctx.fillText(`${clubVal} \u2022 ${labelText}`, canvas.width / 2, 38);
+  // Compact top header: Club + Mode
+  ctx.font = "800 14px sans-serif";
+  ctx.fillText(`${clubVal} \u2022 ${labelText}`, canvas.width / 2, 20);
 
-    ctx.font = "900 92px sans-serif";
-    ctx.fillText(mainVal, canvas.width / 2, 128);
+  // Main Hero Number + Ticks side-by-side on one slim line
+  ctx.font = "900 42px sans-serif";
+  ctx.fillText(mainVal, canvas.width * 0.34, 66);
 
-    ctx.font = "800 26px sans-serif";
-    ctx.fillText(ticksVal, canvas.width / 2, 174);
-  }
+  ctx.font = "800 18px sans-serif";
+  ctx.fillText(ticksVal, canvas.width * 0.74, 62);
+}
 
   async function togglePiP() {
     const video = document.getElementById("pipVideo");
